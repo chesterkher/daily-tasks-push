@@ -27,7 +27,15 @@ const app = express();
 app.use(cors({ origin:"*" }));
 app.use(express.json({ limit:"2mb" }));
 
-app.get("/", (req,res) => res.json({ status:"ok", message:"Daily Tasks Push Server ✓" }));
+app.get("/", (req,res) => res.json({ status:"ok", message:"Daily Tasks Push Server ✓", hasSubscription: !!store.subscription }));
+
+app.get("/test", async (req,res) => {
+  if (!store.subscription) return res.json({ error:"No subscription stored — open app and tap Allow first" });
+  try {
+    await webpush.sendNotification(store.subscription, JSON.stringify({ title:"🔔 Test Notification", body:"Push server is working!", type:"test", taskId:null }));
+    res.json({ ok:true, message:"Test notification sent!" });
+  } catch(err) { res.json({ error: err.message, statusCode: err.statusCode }); }
+});
 
 app.post("/subscribe", (req,res) => {
   const { subscription } = req.body;
