@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: daily-tasks-push
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: VAPID_PUBLIC
+        value: BONXHgDd0ULnEILC7Llp9--cPW1mfyc7tUEtXq9d32FfnKJ1G1chkxJzvAoTVL9Lpy64jGTjmo95qsF6wVun81k
+      - key: VAPID_PRIVATE
+        value: f_sycJ6gCME6n43IEvHUjvfSyuYAsAhvkyYKFfgbdNw
+      - key: VAPID_EMAIL
+        value: mailto:chester@dailytasks.app
+      - key: NODE_ENV
+        value: production
